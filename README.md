@@ -1,6 +1,6 @@
-# mvc_primitiva
-MVC Para Primitiva - En desarrollo
 
+# mvc_primitiva_laravel
+Nuevo Desarrollo de Primitiva Tres y Nueves, con Laravel 13
 
 Completada toda la parte del desarrollo actual de la aplicación.
 Corregido errores tales como la gestión de las fechas en las apuestas "OTRAS":
@@ -16,4 +16,5 @@ PENDIENTE:
 Nuevas Mejoras:
 
   - Posibilidad de en el listado de SALDOS, mostrar paginados los saldos (aportaciones) de cada usuario al pulsar sobre su nombre.
+
 
