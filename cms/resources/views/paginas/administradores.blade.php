@@ -42,7 +42,7 @@
                 <!-- /.card-header -->
                 <div class="card-body">
               
-                  <table class="table table-bordered table-striped align-middle" width="100%">
+                  <table class="table table-bordered table-striped align-middle" width="100%" id="tablaAdministradores">
                     <thead>
                       <tr>
                         <th style="width: 10px">#</th>
@@ -55,7 +55,8 @@
                     </thead>
                     <tbody>
 
-                    @foreach($administradores as $key => $administrador)
+
+                    {{-- @foreach($administradores as $key => $administrador)
                       <tr>
                         <td>{{ $key + 1 }}</td>
                         <td>{{ $administrador->name }}</td>
@@ -70,13 +71,17 @@
                         <td>{{ $administrador->rol }}</td>
                         <td>
                           <div class="btn-group">
-                            <!-- Aquí puedes agregar botones de acción, como editar o eliminar -->
                             <a class="btn btn-warning btn-sm" href="{{ url('/') }}/administradores/{{ $administrador->id }}"><i class="bi bi-pencil-fill text-white"></i></a>
-                            <!-- <a class="btn btn-danger btn-sm" href="{{ url('/') }}/administradores/{{ $administrador->id }}" onclick="event.preventDefault(); document.getElementById('delete-form-{{ $administrador->id }}').submit();"><i class="bi bi-trash-fill text-white"></i></a> -->
+                            <button class="btn btn-danger btn-sm eliminarRegistro" action="{{ url('/') }}/administradores/{{ $administrador->id }}" method="DELETE" pagina="administradores">
+                              @csrf
+                              <i class="bi bi-trash-fill text-white"></i>
+                            </button>
+
                           </div>
                         </td>
                       </tr>
-                    @endforeach
+                      @endforeach
+                  --}}
 
                     </tbody>
                   </table>
@@ -165,10 +170,6 @@
                     </span>
                     @enderror
                 </div>
-
-
-
-
                 <!-- Rol -->
                 <div class="input-group mb-3">
                   <label for="rol" class="form-label">Rol</label>
@@ -179,17 +180,11 @@
                     <!-- Agrega más roles según sea necesario -->
                   </select>
                 </div>
-
-
-
-
-
                 <!-- Foto -->
                 <div class="input-group mb-3">
                   <label for="foto" class="form-label">Foto</label>
                   <input type="file" class="form-control" id="foto" name="foto">
                 </div>
-
 
 
               </div>
@@ -286,9 +281,9 @@
                           <input type="file" name="foto" id="foto">
                         </div>
                         @if($value->foto == null)
-                          <image src="{{ url('/')}}/img/administradores/admin.png" class="previsualizarImagen img-fluid py-2 w-25 rounded-circle">
+                          <image src="{{ url('/')}}/img/administradores/admin.png" class="previsualizarImg_foto img-fluid py-2 w-25 rounded-circle">
                         @else
-                          <image src="{{ url('/')}}/{{ $value->foto }}" class="previsualizarImagen img-fluid py-2 w-25 rounded-circle">
+                          <image src="{{ url('/')}}/{{ $value->foto }}" class="previsualizarImg_foto img-fluid py-2 w-25 rounded-circle">
                         @endif
                         <input type="hidden" name="imagen_actual" value="{{ $value->foto }}">
                         <p class="help-block small mt-3">Dimensiones recomendadas: 200x200 px | Peso máximo: 2MB | Formatos aceptados: JPG, PNG</p>
@@ -363,5 +358,34 @@
         });
     </script>
   @endif
+
+  @if(session('ok-eliminar'))
+      <script>
+        document.addEventListener('DOMContentLoaded', () => {
+          notie.alert({
+            type: 1,                                      // optional, default = 4, enum: [1, 2, 3, 4, 5, 'success', 'warning', 'error', 'info', 'neutral']
+            text: 'Registro eliminado correctamente',     // required
+            stay: false, // optional, default = false
+            time: 7, // optional, default = 3, minimum = 1,
+            position: 'bottom' // optional, default = 'top', enum: ['top', 'bottom']
+          })
+        });
+    </script>
+  @endif
+
+  @if(session('no-borrar'))
+      <script>
+        document.addEventListener('DOMContentLoaded', () => {
+          notie.alert({
+            type: 2, // optional, default = 4, enum: [1, 2, 3, 4, 5, 'success', 'warning', 'error', 'info', 'neutral']
+            text: 'Este registro no se puede borrar', // required
+            stay: false, // optional, default = false
+            time: 7, // optional, default = 3, minimum = 1,
+            position: 'bottom' // optional, default = 'top', enum: ['top', 'bottom']
+          })
+        });
+    </script>
+  @endif
+
 
   @endsection

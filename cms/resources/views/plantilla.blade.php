@@ -41,6 +41,10 @@
     <link rel="stylesheet" type="text/css" href="https://unpkg.com/notie/dist/notie.min.css">
     <!--end::Required Plugin(Notie)-->
 
+    <!--begin::Required Plugin(DataTables)-->
+    <link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.8/datatables.min.css">
+    <!--begin::Required Plugin(DataTables)-->
+
     <!--begin::Required Plugin(AdminLTE)-->
     <link rel="stylesheet" href="{{ url('/') }}/css/plugins/adminlte.min.css" />
     <!--end::Required Plugin(AdminLTE)-->
@@ -76,6 +80,8 @@
     </div>
     <!--end::App Wrapper-->
 
+    // Ruta de mi CMS
+    <input type="hidden" id="ruta" value="{{url('/')}}">
 
     <!--begin::Required Plugin(popperjs for Bootstrap 5)-->
     <script
@@ -105,6 +111,14 @@
     <script src="https://cdn.jsdelivr.net/npm/suneditor@3.4.3/dist/suneditor.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/suneditor@3.4.3/src/langs/es.js"></script>
     <!--end::Required Plugin(Sun Editor)-->
+
+    <!--begin::Required Plugin(Sweet Alert)-->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!--end::Required Plugin(Sweet Alert)-->
+
+    <!--begin::Required Plugin(DataTables)-->
+    <script src="https://cdn.datatables.net/v/dt/dt-3.1.8/datatables.min.js"></script>
+    <!--begin::Required Plugin(DataTables)-->
 
     <!--begin::Required Plugin(Mis Códigos)-->
     <script src="{{ url('/') }}/js/codigo.js"></script>

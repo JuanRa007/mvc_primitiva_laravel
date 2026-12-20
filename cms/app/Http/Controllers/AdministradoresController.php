@@ -19,10 +19,20 @@ class AdministradoresController extends Controller
     // Mostrar todos los registros de administradores.
     public function index()
     {
-        $administradores = Administradores::all();
-        $blog = Blog::all();
+        // $administradores = Administradores::all();
+        // $blog = Blog::all();
         
-        return view('paginas.administradores', compact('administradores', 'blog'));
+        // return view('paginas.administradores', compact('administradores', 'blog'));
+
+
+        // Tras incluir DATATABLES con AJAX.
+        if(request()->ajax()){
+            
+            return datatables()->of(Administradores::all())->make(true);
+
+        }
+        $blog = Blog::all();
+        return view('paginas.administradores', compact('blog'));
     }
 
     // Mostrar un sólo registro de administrador.
@@ -103,11 +113,19 @@ class AdministradoresController extends Controller
                 return redirect('/administradores')->with("no-validacion","");
             } else{
 
-                if($foto['foto'] != null && $datos['image_actual'] != "img/administradores/admin.png") {
+                if($foto['foto'] != null) {
 
-                    unlink($datos['image_actual']);
+                    if(!empty($datos['image_actual'])){
 
-                    $ruta = 'img/administradores/'.time().'-'.$foto['foto']->getClientOriginalExtension();
+                        if($datos['image_actual'] != "img/administradores/admin.png"){
+                           
+                           unlink($datos['image_actual']);
+
+                        }
+                        
+                    }
+
+                    $ruta = 'img/administradores/'.time().'.'.$foto['foto']->getClientOriginalExtension();
 
                     move_uploaded_file($foto['foto'], $ruta);
                     
@@ -133,6 +151,33 @@ class AdministradoresController extends Controller
 
             return redirect("/administradores")->with("error","");
 
+        }
+
+    }
+
+
+    // Eliminar un registro de administrador.
+    public function destroy(Request $request, $id){
+
+        // Existe?
+        $validar = Administradores::where('id', $id)->get();
+        // echo '<pre>'; print_r($validar[0]["foto"]); echo '</pre>';
+        // return;
+
+        if(!empty($validar) && $id != 1 ){
+
+            unlink($validar[0]["foto"]);
+
+            $administrador = Administradores::where('id', $validar[0]["id"])->delete();
+
+            // return redirect("/administradores")->with("ok-eliminar","");
+
+            // Responder al AJAX de JS
+            return "ok";
+
+        }else{
+            
+            return redirect("/administradores")->with("no-borrar","");
         }
 
     }
