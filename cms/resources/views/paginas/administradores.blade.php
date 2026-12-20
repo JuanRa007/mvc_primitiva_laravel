@@ -71,8 +71,8 @@
                         <td>
                           <div class="btn-group">
                             <!-- Aquí puedes agregar botones de acción, como editar o eliminar -->
-                            <button class="btn btn-warning btn-sm"><i class="bi bi-pencil-fill text-white"></i></button>
-                            <button class="btn btn-danger btn-sm"><i class="bi bi-trash-fill text-white"></i></button>
+                            <a class="btn btn-warning btn-sm" href="{{ url('/') }}/administradores/{{ $administrador->id }}"><i class="bi bi-pencil-fill text-white"></i></a>
+                            <!-- <a class="btn btn-danger btn-sm" href="{{ url('/') }}/administradores/{{ $administrador->id }}" onclick="event.preventDefault(); document.getElementById('delete-form-{{ $administrador->id }}').submit();"><i class="bi bi-trash-fill text-white"></i></a> -->
                           </div>
                         </td>
                       </tr>
@@ -102,7 +102,7 @@
       <div class="modal fade" id="crearAdministrador" tabindex="-1" aria-labelledby="crearAdministradorLabel" aria-hidden="true">
         <div class="modal-dialog">
           <div class="modal-content">
-            <form action="{{ route('administradores.store') }}" method="POST" enctype="multipart/form-data">
+            <form action="{{ url('/') }}/administradores" method="POST" enctype="multipart/form-data">
               @csrf
               <div class="modal-header">
                 <h5 class="modal-title" id="crearAdministradorLabel">Crear Administrador</h5>
@@ -202,5 +202,166 @@
         </div>
       </div>
 
+      <!-- Editar Administrador Modal -->
+      @if (isset($status))
+        @if ($status === 200)
+
+          @foreach ($administradores as $key => $value)
+            <div class="modal fade" id="editarAdministrador" tabindex="-1" aria-labelledby="editarAdministradorLabel" aria-hidden="true">
+              <div class="modal-dialog">
+                <div class="modal-content">
+                  <form action="{{url('/')}}/administradores/{{ $value->id }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    @method('PUT')
+                    <div class="modal-header">
+                      <h5 class="modal-title" id="editarAdministradorLabel">Editar Administrador</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+
+                      <!-- Nombre -->
+                      <div class="input-group mb-3">
+                          <div class="input-group-prepend input-group-text">
+                              <i class="bi bi-person-fill"></i>
+                          </div>
+                          <!-- <label for="name" class="form-label">Nombre</label> -->
+                          <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" name="name" value="{{ $value->name }}" required autocomplete="name" placeholder="Nombre completo" autofocus>
+                          @error('name')
+                          <span class="invalid-feedback" role="alert">
+                            <strong>{{ $message }}</strong>
+                          </span>
+                          @enderror
+                      </div>
+
+                      <!-- Correo -->
+                      <div class="input-group mb-3">
+                          <div class="input-group-prepend input-group-text">
+                              <i class="bi bi-envelope-fill"></i>
+                          </div>
+                          <!-- <label for="email" class="form-label">Correo</label> -->
+                          <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email" value="{{ $value->email }}" required autocomplete="email" placeholder="">
+                          @error('email')
+                          <span class="invalid-feedback" role="alert">
+                            <strong>{{ $message }}</strong>
+                          </span>
+                          @enderror
+                      </div>
+
+                      <!-- Contraseña -->
+                      <div class="input-group mb-3">
+                          <div class="input-group-prepend input-group-text">
+                              <i class="bi bi-key-fill"></i>
+                          </div>
+                          <!-- <label for="password" class="form-label">Contraseña</label> -->
+                          <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password" autocomplete="new-password">
+                          @error('password')
+                          <span class="invalid-feedback" role="alert">
+                            <strong>{{ $message }}</strong>
+                          </span>
+                          @enderror
+                      </div>
+                      <input type="hidden" name="password_actual" value="{{ $value->password }}">
+
+                      <!-- Rol -->
+                      <div class="input-group mb-3">
+                        <div class="input-group-prepend input-group-text">
+                          <i class="bi bi-list-ul"></i>
+                        </div>
+                        <select class="form-control" name="rol" required>
+                          if ($value->rol == 'administrador' || $value->rol == '') {
+                            <option value="administrador">Administrador</option>
+                            <option value="editor">Editor</option>
+                          } else {
+                            <option value="editor">Editor</option>
+                            <option value="administrador">Administrador</option>
+                          }
+                        </select>
+                      </div>
+
+                      <!-- Foto -->
+                      <hr class="pb-2">
+                      <div class="form-group my-2 text-center">
+                        <div class="btn btn-default btn-file">
+                          <i class="bi bi-image-fill"></i> Adjuntar foto
+                          <input type="file" name="foto" id="foto">
+                        </div>
+                        @if($value->foto == null)
+                          <image src="{{ url('/')}}/img/administradores/admin.png" class="previsualizarImagen img-fluid py-2 w-25 rounded-circle">
+                        @else
+                          <image src="{{ url('/')}}/{{ $value->foto }}" class="previsualizarImagen img-fluid py-2 w-25 rounded-circle">
+                        @endif
+                        <input type="hidden" name="imagen_actual" value="{{ $value->foto }}">
+                        <p class="help-block small mt-3">Dimensiones recomendadas: 200x200 px | Peso máximo: 2MB | Formatos aceptados: JPG, PNG</p>
+                      </div>
+
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                      <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+            @endforeach
+
+            <script>
+              document.addEventListener('DOMContentLoaded', () => {
+              // Abrir el modal de edición automáticamente si hay un administrador seleccionado
+              var editarModal = new bootstrap.Modal(document.getElementById('editarAdministrador'));
+              editarModal.show(); 
+              });
+            </script> 
+
+        @else
+          <div class="alert alert-danger" role="alert">
+            Error al cargar los datos del administrador.
+          </div>
+        @endif
+      @endif
+
   </main>
-@endsection
+
+  @if(session('no-validacion'))
+      <script>
+        document.addEventListener('DOMContentLoaded', () => {
+          notie.alert({
+            type: 2, // optional, default = 4, enum: [1, 2, 3, 4, 5, 'success', 'warning', 'error', 'info', 'neutral']
+            text: 'Existen campos no válidos. Por favor, verifique los datos ingresados.', // required
+            stay: false, // optional, default = false
+            time: 7, // optional, default = 3, minimum = 1,
+            position: 'bottom' // optional, default = 'top', enum: ['top', 'bottom']
+          })
+        });
+    </script>
+  @endif
+
+  @if(session('error'))
+      <script>
+        document.addEventListener('DOMContentLoaded', () => {
+          notie.alert({
+            type: 3, // optional, default = 4, enum: [1, 2, 3, 4, 5, 'success', 'warning', 'error', 'info', 'neutral']
+            text: 'Error en el gestor de administradores.', // required
+            stay: false, // optional, default = false
+            time: 7, // optional, default = 3, minimum = 1,
+            position: 'bottom' // optional, default = 'top', enum: ['top', 'bottom']
+          })
+        });
+    </script>
+  @endif
+
+  @if(session('ok-editar'))
+      <script>
+        document.addEventListener('DOMContentLoaded', () => {
+          notie.alert({
+            type: 1, // optional, default = 4, enum: [1, 2, 3, 4, 5, 'success', 'warning', 'error', 'info', 'neutral']
+            text: 'Registro actualizado correctamente', // required
+            stay: false, // optional, default = false
+            time: 7, // optional, default = 3, minimum = 1,
+            position: 'bottom' // optional, default = 'top', enum: ['top', 'bottom']
+          })
+        });
+    </script>
+  @endif
+
+  @endsection

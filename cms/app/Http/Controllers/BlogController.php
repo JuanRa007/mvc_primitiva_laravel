@@ -170,8 +170,6 @@ class BlogController extends Controller
             $rutaIcono = $datos['icono_actual'];
         }
 
-
-
         // Validar las imágenes: SLIDER 1
         if($slider1["slider1_temporal"] != null){
             $validarSlider1 = \Validator::make($slider1, [

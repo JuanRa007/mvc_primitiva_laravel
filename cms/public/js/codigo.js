@@ -55,7 +55,7 @@ document.addEventListener("click", function(event) {
   // Equivale a la delegación de eventos: $(document).on("click", ".eliminarRed", ...)
   const boton = event.target.closest(".eliminarRed");
   
-  console.log(listaRed);
+  // console.log(listaRed);
 
   if (boton) {
       const listaRed = JSON.parse(document.querySelector("#listaRed").value);
@@ -456,11 +456,11 @@ document.addEventListener('DOMContentLoaded', function () {
           ],
   });
 
-  // 2. Sincronizar el contenido hacia el <textarea name="sobre_mi"> al enviar el formulario
+  // 2. Sincronizar el contenido hacia el <textarea name="sobre_mic"> al enviar el formulario
   const textarea = document.getElementById('editor_mic');
   if (textarea && textarea.form) {
     textarea.form.addEventListener('submit', function () {
-      editorMi.save(); // Copia el HTML del editor al textarea antes del POST/PUT
+      editorMic.save(); // Copia el HTML del editor al textarea antes del POST/PUT
     });
   }
 });
